@@ -491,7 +491,7 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
 <!-- SKILLS MARQUEE -->
 <div class="marquee marquee--thin" style="background:var(--ink);position:relative;z-index:5">
   <div class="marquee-neg" id="mqSkills">
-    React — Next.js — React Native — TypeScript — JavaScript — FastAPI — Flask — Node.js — Express — Python — SQL — Java — MongoDB — MySQL — SQLite — Redis — IndexedDB — AWS EC2 / S3 — Azure — GCP — Kubernetes — Docker — GitHub Actions — Linux — LangChain — LangGraph — RAG Pipelines — Prompt Engineering — FAISS — ChromaDB — Pandas — NumPy — Scikit-learn — pytest — mypy — Ruff
+    React — Next.js — React Native — TypeScript — JavaScript — FastAPI — Flask — Node.js — Express — Spring Boot — Python — SQL — Java — MongoDB — MySQL — SQLite — PostgreSQL — Supabase — Redis — IndexedDB — Streamlit — AWS EC2 / S3 — Azure — GCP — Kubernetes — Docker — Vercel — Render — GitHub Actions — Linux — LangChain — LangGraph — RAG Pipelines — Prompt Engineering — FAISS — ChromaDB — Pandas — NumPy — Scikit-learn — Plotly — pytest — mypy — Ruff
   </div>
 </div>
 
@@ -601,7 +601,7 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
 
 <section class="work" id="work">
   <div class="sec-label reveal"><span>04</span> · Selected work</div>
-  <h2 class="disp split" data-split>Three builds.<br><span class="ember">Full stack.</span> Each one shipped.</h2>
+  <h2 class="disp split" data-split>Six builds.<br><span class="ember">Full stack.</span> Each one shipped.</h2>
 
   <div class="stack">
 
@@ -656,22 +656,96 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
     <div class="pcard" data-cursor="View">
       <div class="pcard-count">03</div>
       <div class="pcard-inner">
-        <div class="pcard-sub reveal">Python · FastAPI · SQLite · Redis · ETL · Docker</div>
-        <h3 class="pcard-title split" data-split>Hospital<br>Data Pipeline<span style="color:var(--ember)">.</span></h3>
+        <div class="pcard-sub reveal">Python · Pandas · Streamlit · YAML Config Engine · Medallion Architecture</div>
+        <h3 class="pcard-title split" data-split>ClinicaLake<span style="color:var(--ember)">.</span></h3>
         <dl class="pcard-specs reveal">
-          <dt>Topology</dt><dd>Bronze → Silver → Gold (3-stage ETL)</dd>
-          <dt>Cache</dt><dd>Redis caching layer</dd>
-          <dt>Ship</dt><dd>Docker — reproducible deployment</dd>
+          <dt>Live</dt><dd><a href="https://dvs-clinicalake.streamlit.app/" target="_blank" rel="noopener" style="color:var(--olive)">dvs-clinicalake.streamlit.app ↗</a></dd>
+          <dt>Topology</dt><dd>Bronze → Silver → Gold (Strict Medallion)</dd>
+          <dt>Config</dt><dd>YAML-driven — zero-code threshold adjustments</dd>
+          <dt>Version</dt><dd>2.0.0 — Real-time event streaming enabled</dd>
         </dl>
-        <p class="pcard-desc reveal">Engineered a 3-stage ETL pipeline (Bronze → Silver → Gold) to process <b>500+ patient records</b>, reducing data inconsistency by <b>70%</b> through automated risk scoring, anomaly detection, and threshold-based alerting.</p>
+        <p class="pcard-desc reveal">Engineered a deterministic clinical data processing engine using the <b>Medallion Architecture</b> to transform raw EHR, vitals, and lab CSV feeds into validated Gold Layer assets — processing <b>500+ patient records</b> with automated risk scoring, anomaly detection, and <b>YAML-driven threshold alerting</b>.</p>
         <div class="pcard-metrics reveal">
           <span class="metric"><span class="n">500+</span>patient records</span>
           <span class="metric"><span class="n">70%</span>inconsistency cut</span>
           <span class="metric"><span class="n">35%</span>query speedup</span>
-          <span class="metric"><span class="n">Redis</span>caching layer</span>
+          <span class="metric"><span class="n">YAML</span>zero-code config</span>
+          <span class="metric"><span class="n">Live</span>real-time streaming</span>
         </div>
-        <p class="pcard-desc reveal" style="margin-bottom:16px">Optimized backend query performance by <b>35%</b> using SQL JOINs, indexing, and stored procedures within a modular FastAPI backend with Redis caching; containerized with Docker for reproducible deployment.</p>
-        <a href="https://github.com/Darshanvs0730" class="pcard-cta" target="_blank" rel="noopener" data-magnetic>Case on GitHub <span>↗</span></a>
+        <p class="pcard-desc reveal" style="margin-bottom:16px">Optimized backend query performance by <b>35%</b> using SQL JOINs, indexing, and stored procedures within a modular FastAPI backend with Redis caching. Clinicians can modify anomaly thresholds in <b>rules.yaml</b> without touching a single line of Python.</p>
+        <a href="https://github.com/Darshanvs0730/Clinical-Data-Processing-Platform" class="pcard-cta" target="_blank" rel="noopener" data-magnetic>Case on GitHub <span>↗</span></a>
+      </div>
+    </div>
+
+    <!-- Project 04 -->
+    <div class="pcard" data-cursor="View">
+      <div class="pcard-count">04</div>
+      <div class="pcard-inner">
+        <div class="pcard-sub reveal">React · Spring Boot · PostgreSQL · Java 17 · Python · Supabase · Vercel · Render</div>
+        <h3 class="pcard-title split" data-split>AptitudePro<span style="color:var(--ember)">.</span></h3>
+        <dl class="pcard-specs reveal">
+          <dt>Live</dt><dd><a href="https://aptitudepro-sigma.vercel.app" target="_blank" rel="noopener" style="color:var(--olive)">aptitudepro-sigma.vercel.app ↗</a></dd>
+          <dt>Backend</dt><dd><a href="https://aptitudepro.onrender.com" target="_blank" rel="noopener" style="color:var(--dim)">aptitudepro.onrender.com</a></dd>
+          <dt>Security</dt><dd>JWT Stateless Auth + BCrypt + Role-Based Access</dd>
+          <dt>Database</dt><dd>Supabase PostgreSQL (Session Pooler)</dd>
+        </dl>
+        <p class="pcard-desc reveal">Built an enterprise-ready <b>dynamic evaluation engine</b> for job interview preparation — featuring adaptive question memory that mathematically prevents duplicate questions, an <b>anti-cheat timer</b> using browser API hooks via useRef, and real-time analytics across Quantitative, Logic, and Verbal categories.</p>
+        <div class="pcard-metrics reveal">
+          <span class="metric"><span class="n">3</span>cloud platforms</span>
+          <span class="metric"><span class="n">JWT</span>stateless auth</span>
+          <span class="metric"><span class="n">BCrypt</span>password hashing</span>
+          <span class="metric"><span class="n">RBAC</span>user / admin</span>
+          <span class="metric"><span class="n">Python</span>auto-seeder</span>
+        </div>
+        <p class="pcard-desc reveal" style="margin-bottom:16px">Deployed across a decoupled cloud architecture — <b>Vercel</b> (React frontend, CI/CD), <b>Render</b> (Spring Boot Docker container), and <b>Supabase</b> (PostgreSQL Session Pooler) — with a custom Python auto-seeder that bulk-injects questions via REST.</p>
+        <a href="https://github.com/Darshanvs0730/aptitude-practice" class="pcard-cta" target="_blank" rel="noopener" data-magnetic>Case on GitHub <span>↗</span></a>
+      </div>
+    </div>
+
+    <!-- Project 05 -->
+    <div class="pcard" data-cursor="View">
+      <div class="pcard-count">05</div>
+      <div class="pcard-inner">
+        <div class="pcard-sub reveal">Python · FastAPI · Streamlit · Scikit-learn · Groq Llama 3.1 8B · SQLite · JWT</div>
+        <h3 class="pcard-title split" data-split>IT Ticket<br>Resolution<span style="color:var(--ember)">.</span></h3>
+        <dl class="pcard-specs reveal">
+          <dt>Live</dt><dd><a href="https://dvs-it-ticket-res.streamlit.app/" target="_blank" rel="noopener" style="color:var(--olive)">dvs-it-ticket-res.streamlit.app ↗</a></dd>
+          <dt>NLP</dt><dd>TF-IDF Cosine Similarity (Scikit-learn)</dd>
+          <dt>LLM</dt><dd>Groq Llama 3.1 8B — grounded resolution synthesis</dd>
+          <dt>Auth</dt><dd>PyJWT + bcrypt</dd>
+        </dl>
+        <p class="pcard-desc reveal">Built an AI-powered, deterministic IT support engine that cross-references incoming tickets against a <b>verified historical knowledge base</b> using TF-IDF vectorization and cosine similarity — then delegates final resolution synthesis to <b>Groq LLaMA 3.1</b>, grounded purely in past company tickets.</p>
+        <div class="pcard-metrics reveal">
+          <span class="metric"><span class="n">TF-IDF</span>vectorization</span>
+          <span class="metric"><span class="n">Cosine</span>similarity search</span>
+          <span class="metric"><span class="n">RAG</span>comparison engine</span>
+          <span class="metric"><span class="n">Plotly</span>analytics</span>
+        </div>
+        <p class="pcard-desc reveal" style="margin-bottom:16px">Not a generic chatbot — it's a <b>RAG comparison engine</b> that forces the LLM to ground every resolution in actual past tickets. Includes JWT authentication, SQLAlchemy ORM, and CSV/Plotly reporting.</p>
+        <a href="https://github.com/Darshanvs0730/IT-Ticket-Resolution" class="pcard-cta" target="_blank" rel="noopener" data-magnetic>Case on GitHub <span>↗</span></a>
+      </div>
+    </div>
+
+    <!-- Project 06 -->
+    <div class="pcard" data-cursor="View">
+      <div class="pcard-count">06</div>
+      <div class="pcard-inner">
+        <div class="pcard-sub reveal">React · Vite · Node.js · Express · Vanilla CSS</div>
+        <h3 class="pcard-title split" data-split>DevPulse<span style="color:var(--ember)">.</span></h3>
+        <dl class="pcard-specs reveal">
+          <dt>Status</dt><dd>MVP Completed</dd>
+          <dt>Engine</dt><dd>Rules-based insight narratives</dd>
+          <dt>Views</dt><dd>Individual Contributor + Manager dashboards</dd>
+        </dl>
+        <p class="pcard-desc reveal">Full-stack MVP that translates raw engineering metrics into <b>actionable narratives</b>. While traditional dashboards show "Bug Rate: 12%", DevPulse tells you: <b>"This is a test gap — add integration tests to the auth module next sprint."</b></p>
+        <div class="pcard-metrics reveal">
+          <span class="metric"><span class="n">5</span>core metrics</span>
+          <span class="metric"><span class="n">30%</span>bug rate weight</span>
+          <span class="metric"><span class="n">25%</span>lead time weight</span>
+          <span class="metric"><span class="n">25%</span>cycle time weight</span>
+        </div>
+        <p class="pcard-desc reveal" style="margin-bottom:16px">Layers a <b>rules-based insight engine</b> over raw data — evaluating metrics against review wait times, hotfix counts, and deployment frequency to classify patterns like <b>"Healthy Flow"</b> or <b>"Quality Watch"</b> with one concrete next action per developer.</p>
+        <a href="https://github.com/Darshanvs0730/dev-productivity-mvp" class="pcard-cta" target="_blank" rel="noopener" data-magnetic>Case on GitHub <span>↗</span></a>
       </div>
     </div>
 
