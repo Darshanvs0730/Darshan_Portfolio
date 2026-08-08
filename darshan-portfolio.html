@@ -351,6 +351,20 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 .footer-base b{color:var(--bone);font-weight:500}
 
+/* ---------- Contact Form ---------- */
+.form-wrapper{max-width:700px;margin:0 auto 60px;padding:0 clamp(20px,5vw,60px)}
+#contactForm{display:flex;flex-direction:column;gap:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.form-group input,.form-group textarea{font-family:'Space Grotesk',sans-serif;font-size:1rem;color:var(--bone);background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:8px;padding:16px;outline:none;transition:border-color .3s,background .3s;width:100%}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--dim2)}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--ember);background:rgba(255,90,31,.05)}
+#contactForm .btn{align-self:flex-start;border:none;cursor:pointer}
+.form-status{font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:8px;display:none}
+.form-status.success{color:var(--olive);display:block}
+.form-status.error{color:var(--ember);display:block}
+
 /* ---------- Responsive ---------- */
 @media(max-width:760px){
   .nav-links{display:none}
@@ -827,6 +841,34 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
     <a href="mailto:darshansunkanur999@gmail.com" class="email-btn" data-magnetic data-link>darshansunkanur999@gmail.com <span class="arr">↗</span></a>
   </div>
 
+  <div class="form-wrapper reveal">
+    <form id="contactForm" action="https://formsubmit.co/darshansunkanur999@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from Darshan's Portfolio!">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="box">
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="john@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required rows="4" placeholder="How can we work together?"></textarea>
+      </div>
+      <button type="submit" class="btn btn--solid" id="submitBtn">
+        <span class="btn-text">Send Message</span> <span class="arr">↗</span>
+        <div class="fill"></div>
+      </button>
+      <div id="formStatus" class="form-status"></div>
+    </form>
+  </div>
+
   <div class="contact-grid">
     <div class="c-item reveal">
       <div class="lab">Email</div>
@@ -1233,6 +1275,54 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
     }catch(e){ canvas.style.display='none'; }
   }
   initThree();
+  /* ====================== CONTACT FORM AJAX ====================== */
+  (function(){
+    var form = document.getElementById('contactForm');
+    var status = document.getElementById('formStatus');
+    var btn = document.getElementById('submitBtn');
+    var btnTxt = btn ? btn.querySelector('.btn-text') : null;
+
+    if(form){
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        if(btnTxt) btnTxt.textContent = 'Sending...';
+        btn.style.pointerEvents = 'none';
+        
+        var data = new FormData(form);
+        fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: {
+            'Accept': 'application/json'
+          }
+        }).then(function(response){
+          if(response.ok){
+            status.textContent = "Message sent successfully!";
+            status.className = "form-status success";
+            form.reset();
+            if(btnTxt) btnTxt.textContent = 'Sent!';
+          } else {
+            response.json().then(function(data){
+              if(Object.hasOwn(data, 'errors')){
+                status.textContent = data["errors"].map(function(err){ return err["message"]}).join(", ");
+              } else {
+                status.textContent = "Oops! There was a problem submitting your form.";
+              }
+              status.className = "form-status error";
+              if(btnTxt) btnTxt.textContent = 'Send Message';
+              btn.style.pointerEvents = 'auto';
+            })
+          }
+        }).catch(function(error){
+          status.textContent = "Oops! There was a problem submitting your form.";
+          status.className = "form-status error";
+          if(btnTxt) btnTxt.textContent = 'Send Message';
+          btn.style.pointerEvents = 'auto';
+        });
+      });
+    }
+  })();
+
 
   /* ====================== KICK ====================== */
   if(document.readyState==='complete') runPreloader();
