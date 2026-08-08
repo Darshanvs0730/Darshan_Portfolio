@@ -336,12 +336,12 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
 .email-btn:hover{color:var(--ink);border-color:var(--ember)}
 .email-btn:hover::before{transform:translateY(0)}
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px 24px;
   border-top:1px solid var(--line);padding:48px 0;max-width:1400px;margin:0 auto}
 .c-item .lab{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;
   text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 .c-item a,.c-item .val{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:500;
-  display:inline-flex;align-items:center;gap:8px;transition:color .3s}
+  display:inline-flex;align-items:flex-start;gap:8px;transition:color .3s;word-break:break-word}
 .c-item a:hover{color:var(--ember)}
 .c-item .arr{color:var(--ember);transition:transform .3s}
 .c-item a:hover .arr{transform:translate(3px,-3px)}
@@ -388,6 +388,24 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   </div>
   <div class="pre-foot">Assembling interface — Belagavi, India</div>
 </div>
+<script>
+/* Hard failsafe — zero dependency on GSAP/ScrollTrigger/Three.js or any
+   CDN script below. Guarantees the preloader clears and all content
+   becomes visible even if an external library fails to load or any
+   later script throws. Runs independently of the main script block. */
+(function(){
+  function forceReveal(){
+    var pre=document.getElementById('pre');
+    if(pre) pre.classList.add('done');
+    document.documentElement.classList.remove('js-anim');
+    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity='1'; el.style.transform='none'; });
+    document.querySelectorAll('.split .ch').forEach(function(c){ c.style.opacity='1'; c.style.transform='translateY(0)'; });
+    document.querySelectorAll('[data-split]').forEach(function(el){ el.classList.add('out'); });
+  }
+  window.addEventListener('error', forceReveal);
+  setTimeout(forceReveal, 3500);
+})();
+</script>
 
 <!-- Nav -->
 <nav class="nav" id="nav">
@@ -395,6 +413,7 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   <div class="nav-links">
     <a href="#about" data-link>About</a>
     <a href="#skills" data-link>Arsenal</a>
+    <a href="#experience" data-link>Experience</a>
     <a href="#work" data-link>Work</a>
     <a href="#edu" data-link>Education</a>
   </div>
@@ -432,7 +451,7 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   </div>
   <div class="hero-rail">Scroll to explore — Built solo, one file</div>
   <div class="hero-base">
-    <div class="avail"><span class="pulse"></span>Open to Full-Stack Developer roles · Q1 2026</div>
+    <div class="avail"><span class="pulse"></span>Open to Full-Stack Developer roles</div>
     <div>© Darshan V S — Resume-grade. No placeholders.</div>
     <div class="scroll-cue"><div>Scroll</div><span class="ln"></span></div>
   </div>
@@ -632,7 +651,7 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
     <div class="pcard" data-cursor="View">
       <div class="pcard-count">02</div>
       <div class="pcard-inner">
-        <div class="pcard-sub reveal">Python · FastAPI · LangChain · Playwright · Groq Llama 3.3-70B · Docker · AWS (EC2, S3)</div>
+        <div class="pcard-sub reveal">Python · FastAPI · LangChain · Playwright · Groq Llama 3.3-70B · Redis · Docker · AWS (EC2, S3)</div>
         <h3 class="pcard-title split" data-split>ComplianceAI<span style="color:var(--ember)">.</span></h3>
         <dl class="pcard-specs reveal">
           <dt>Deploy</dt><dd>AWS EC2 + S3-backed document storage</dd>
@@ -646,8 +665,9 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
           <span class="metric"><span class="n">426</span>elements verified</span>
           <span class="metric"><span class="n">59%</span>resolved without LLM</span>
           <span class="metric"><span class="n">50%+</span>cost cut</span>
+          <span class="metric"><span class="n">RAGAS</span>output evaluation</span>
         </div>
-        <p class="pcard-desc reveal" style="margin-bottom:16px">Engineered a <b>three-gate verification cascade</b> — exact match → semantic embedding similarity → LLM reasoning — resolving 59% of 426 elements <b>without an LLM call</b>, cutting inference costs by over half while generating JSON/HTML/CSV audit reports.</p>
+        <p class="pcard-desc reveal" style="margin-bottom:16px">Engineered a <b>three-gate verification cascade</b> — exact match → semantic embedding similarity → LLM reasoning — resolving 59% of 426 elements <b>without an LLM call</b>, cutting inference costs by over half while generating JSON/HTML/CSV audit reports validated with <b>RAGAS evaluation</b>.</p>
         <a href="https://github.com/Darshanvs0730" class="pcard-cta" target="_blank" rel="noopener" data-magnetic>Case on GitHub <span>↗</span></a>
       </div>
     </div>
@@ -671,8 +691,9 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
           <span class="metric"><span class="n">35%</span>query speedup</span>
           <span class="metric"><span class="n">YAML</span>zero-code config</span>
           <span class="metric"><span class="n">Live</span>real-time streaming</span>
+          <span class="metric"><span class="n">AI</span>clinical insight generation</span>
         </div>
-        <p class="pcard-desc reveal" style="margin-bottom:16px">Optimized backend query performance by <b>35%</b> using SQL JOINs, indexing, and stored procedures within a modular FastAPI backend with Redis caching. Clinicians can modify anomaly thresholds in <b>rules.yaml</b> without touching a single line of Python.</p>
+        <p class="pcard-desc reveal" style="margin-bottom:16px">Optimized backend query performance by <b>35%</b> using SQL JOINs, indexing, and stored procedures within a modular FastAPI backend with Redis caching. Clinicians can modify anomaly thresholds in <b>rules.yaml</b> without touching a single line of Python — and can generate an on-the-fly, AI-written risk summary for any patient straight from the dashboard.</p>
         <a href="https://github.com/Darshanvs0730/Clinical-Data-Processing-Platform" class="pcard-cta" target="_blank" rel="noopener" data-magnetic>Case on GitHub <span>↗</span></a>
       </div>
     </div>
@@ -846,10 +867,42 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   var hasGSAP=typeof window.gsap!=='undefined';
   var hasST=hasGSAP&&typeof window.ScrollTrigger!=='undefined';
   if(hasST) gsap.registerPlugin(ScrollTrigger);
-  // Only opt into hide-on-load animations when GSAP is actually present.
-  if(hasGSAP){ document.documentElement.classList.add('js-anim'); }
-  // If reduced motion, skip hide-on-load entirely.
-  if(reduced){ document.documentElement.classList.remove('js-anim'); }
+  // NOTE: content visibility (.reveal / .split) is now handled by a
+  // dependency-free IntersectionObserver module further below — it is
+  // NOT gated on GSAP/ScrollTrigger loading, so it can never get stuck.
+
+  /* ====================== REVEAL MODULE (dependency-free) ======================
+     Uses the native IntersectionObserver instead of GSAP ScrollTrigger for
+     showing .reveal / .split content on scroll. This has zero dependency on
+     GSAP, ScrollTrigger, or Lenis, so it cannot be broken by a CDN failing to
+     load or by scroll-position desync between Lenis and ScrollTrigger. Once
+     an element is revealed it is unobserved — it can never be hidden again. */
+  (function(){
+    if(reduced || typeof IntersectionObserver==='undefined'){ return; }
+    document.documentElement.classList.add('js-anim');
+    var opts={threshold:0.01,rootMargin:'0px 0px -6% 0px'};
+    var revealIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        entry.target.style.opacity='1';
+        entry.target.style.transform='none';
+        revealIO.unobserve(entry.target);
+      });
+    },opts);
+    document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+
+    var splitIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('out');
+        splitIO.unobserve(entry.target);
+      });
+    },opts);
+    document.querySelectorAll('[data-split]').forEach(function(el){
+      if(el.id==='heroName') return; // handled separately by the hero intro
+      splitIO.observe(el);
+    });
+  })();
 
   /* ====================== PRELOADER ====================== */
   function runPreloader(){
@@ -986,17 +1039,10 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   window.addEventListener('scroll',updProgress,{passive:true});
 
   /* ====================== REVEALS ====================== */
+  // .reveal and .split content visibility is handled by the
+  // dependency-free IntersectionObserver module below — not here —
+  // to avoid GSAP ScrollTrigger / Lenis scroll-sync conflicts.
   if(hasST){
-    document.querySelectorAll('.reveal').forEach(function(el){
-      gsap.from(el,{opacity:0,y:40,duration:1,ease:'power2.out',
-        scrollTrigger:{trigger:el,start:'top 88%'}});
-    });
-    document.querySelectorAll('[data-split]').forEach(function(el){
-      if(el.id==='heroName') return;
-      gsap.fromTo(el.querySelectorAll('.ch'),{y:'110%',opacity:0},
-        {y:'0%',opacity:1,duration:.9,stagger:.02,ease:'power3.out',
-         scrollTrigger:{trigger:el,start:'top 85%'}});
-    });
     // About stat counter
     document.querySelectorAll('[data-count]').forEach(function(el){
       var target=parseFloat(el.getAttribute('data-count'));
@@ -1027,7 +1073,8 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
         opacity:0.25,scale:.8,ease:'none'});
     }
   } else {
-    // No GSAP fallback
+    // No ScrollTrigger: counters just show their final value immediately.
+    // (.reveal / .split visibility is handled by the IO module below.)
     document.body.classList.add('no-gsap');
     document.querySelectorAll('.split').forEach(finishSplit);
     document.querySelectorAll('[data-count]').forEach(function(el){
@@ -1186,6 +1233,25 @@ html.js-anim .split .ch{transform:translateY(110%);opacity:0}
   /* ====================== KICK ====================== */
   if(document.readyState==='complete') runPreloader();
   else window.addEventListener('load',runPreloader);
+
+  /* ====================== FAILSAFE ====================== */
+  // Guards against any content staying permanently hidden if an
+  // animation library partially fails to load or a scroll-trigger
+  // never fires. Never affects normal playback, since it only
+  // touches elements still at opacity:0 after a generous delay.
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      document.querySelectorAll('.reveal').forEach(function(el){
+        if(getComputedStyle(el).opacity==='0'){ el.style.opacity='1'; el.style.transform='none'; }
+      });
+      document.querySelectorAll('[data-split]').forEach(function(el){
+        el.classList.add('out');
+        el.querySelectorAll('.ch').forEach(function(c){
+          if(getComputedStyle(c).opacity==='0'){ c.style.opacity='1'; c.style.transform='translateY(0)'; }
+        });
+      });
+    },4000);
+  });
 })();
 </script>
 </body>
